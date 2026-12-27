@@ -1,0 +1,26 @@
+# The frontend doubles as the API gateway: /api/<service>/<path> -> <SERVICE>_URL/<path>
+# ${...} values are filled in from environment variables when the container starts.
+map $svc $upstream {
+  product    ${PRODUCT_URL};
+  production ${PRODUCTION_URL};
+  machine    ${MACHINE_URL};
+  quality    ${QUALITY_URL};
+  inventory  ${INVENTORY_URL};
+  scheduling ${SCHEDULING_URL};
+}
+
+server {
+  listen ${PORT};
+  root /usr/share/nginx/html;
+
+  location ~ ^/api/(?<svc>product|production|machine|quality|inventory|scheduling)/(?<rest>.*)$ {
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off;
+    proxy_pass $upstream/$rest$is_args$args;
+    proxy_ssl_server_name on;
+    proxy_set_header X-Internal-Key "${INTERNAL_KEY}";
+    proxy_read_timeout 120s;
+  }
+
+  location = /version { default_type text/plain; return 200 "${APP_VERSION}"; }
+  location / { try_files $uri /index.html; }
+}

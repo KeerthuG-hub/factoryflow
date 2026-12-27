@@ -1,0 +1,55 @@
+name: factoryflow
+
+x-service: &service
+  restart: unless-stopped
+
+services:
+  product:
+    <<: *service
+    image: ${REGISTRY:-factoryflow}/product:${IMAGE_TAG:-dev}
+    build: { context: ./services, args: { SERVICE: product } }
+    volumes: ["product-data:/data"]
+  inventory:
+    <<: *service
+    image: ${REGISTRY:-factoryflow}/inventory:${IMAGE_TAG:-dev}
+    build: { context: ./services, args: { SERVICE: inventory } }
+    volumes: ["inventory-data:/data"]
+  machine:
+    <<: *service
+    image: ${REGISTRY:-factoryflow}/machine:${IMAGE_TAG:-dev}
+    build: { context: ./services, args: { SERVICE: machine } }
+    volumes: ["machine-data:/data"]
+  quality:
+    <<: *service
+    image: ${REGISTRY:-factoryflow}/quality:${IMAGE_TAG:-dev}
+    build: { context: ./services, args: { SERVICE: quality } }
+    volumes: ["quality-data:/data"]
+  scheduling:
+    <<: *service
+    image: ${REGISTRY:-factoryflow}/scheduling:${IMAGE_TAG:-dev}
+    build: { context: ./services, args: { SERVICE: scheduling } }
+  production:
+    <<: *service
+    image: ${REGISTRY:-factoryflow}/production:${IMAGE_TAG:-dev}
+    build: { context: ./services, args: { SERVICE: production } }
+    volumes: ["production-data:/data"]
+    depends_on:
+      product: { condition: service_healthy }
+      inventory: { condition: service_healthy }
+      machine: { condition: service_healthy }
+      quality: { condition: service_healthy }
+      scheduling: { condition: service_healthy }
+  frontend:
+    restart: unless-stopped
+    image: ${REGISTRY:-factoryflow}/frontend:${IMAGE_TAG:-dev}
+    build: ./frontend
+    ports: ["${PORT:-8080}:80"]
+    depends_on:
+      production: { condition: service_healthy }
+
+volumes:
+  product-data:
+  inventory-data:
+  machine-data:
+  quality-data:
+  production-data:

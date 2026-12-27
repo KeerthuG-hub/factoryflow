@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FactoryFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Factory<span>Flow</span></h1>
+    <div class="controls">
+      <button id="tick">Step simulation</button>
+      <button id="auto" class="ghost">Auto-run: off</button>
+    </div>
+  </header>
+  <div id="alert" role="alert" hidden></div>
+  <p id="waking" role="status" hidden></p>
+  <section id="kpis"></section>
+  <main>
+    <div>
+      <section class="card">
+        <h2>New production order</h2>
+        <form id="order-form">
+          <label>Product <select name="product_id" required></select></label>
+          <label>Quantity <input name="quantity" type="number" min="1" max="500" value="10" required></label>
+          <label>Priority <select name="priority"><option>NORMAL</option><option>HIGH</option><option>LOW</option></select></label>
+          <label>Due in (hours) <input name="due_in_hours" type="number" min="1" max="720" value="24" required></label>
+          <button>Create order</button>
+        </form>
+        <p id="bom" class="muted"></p>
+      </section>
+      <section class="card"><h2>Production orders</h2><div id="orders"></div></section>
+      <section class="card"><h2>Projected schedule</h2><div id="schedule"></div></section>
+    </div>
+    <aside>
+      <section class="card"><h2>Machines</h2><div id="machines"></div></section>
+      <section class="card"><h2>Raw materials</h2><div id="materials"></div></section>
+      <section class="card"><h2>Inspections</h2><div id="inspections"></div></section>
+      <section class="card"><h2>Production events</h2><div id="events"></div></section>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
