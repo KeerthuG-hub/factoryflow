@@ -10,7 +10,7 @@ services:
   - type: web
     name: ff-k-product
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/product:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/product:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -20,7 +20,7 @@ services:
   - type: web
     name: ff-k-inventory
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/inventory:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/inventory:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -30,7 +30,7 @@ services:
   - type: web
     name: ff-k-machine
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/machine:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/machine:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -40,7 +40,7 @@ services:
   - type: web
     name: ff-k-quality
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/quality:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/quality:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -50,7 +50,7 @@ services:
   - type: web
     name: ff-k-scheduling
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/scheduling:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/scheduling:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -60,7 +60,7 @@ services:
   - type: web
     name: ff-k-production
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/production:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/production:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -76,7 +76,7 @@ services:
   - type: web
     name: ff-k-frontend
     runtime: image
-    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/frontend:latest" }
+    image: { url: "ghcr.io/Keerthug-hub/factoryflow/frontend:latest" }
     plan: free
     region: singapore
     healthCheckPath: /version
