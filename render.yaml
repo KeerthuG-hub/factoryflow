@@ -8,9 +8,9 @@ envVarGroups:
 
 services:
   - type: web
-    name: PREFIX-product
+    name: ff-k-product
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/product:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/product:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -18,9 +18,9 @@ services:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
   - type: web
-    name: PREFIX-inventory
+    name: ff-k-inventory
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/inventory:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/inventory:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -28,9 +28,9 @@ services:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
   - type: web
-    name: PREFIX-machine
+    name: ff-k-machine
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/machine:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/machine:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -38,9 +38,9 @@ services:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
   - type: web
-    name: PREFIX-quality
+    name: ff-k-quality
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/quality:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/quality:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -48,9 +48,9 @@ services:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
   - type: web
-    name: PREFIX-scheduling
+    name: ff-k-scheduling
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/scheduling:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/scheduling:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -58,9 +58,9 @@ services:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
   - type: web
-    name: PREFIX-production
+    name: ff-k-production
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/production:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/production:latest" }
     plan: free
     region: singapore
     healthCheckPath: /health
@@ -68,24 +68,24 @@ services:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
       - { key: HTTP_TIMEOUT, value: "90" }
-      - { key: PRODUCT_URL, value: "https://PREFIX-product.onrender.com" }
-      - { key: INVENTORY_URL, value: "https://PREFIX-inventory.onrender.com" }
-      - { key: MACHINE_URL, value: "https://PREFIX-machine.onrender.com" }
-      - { key: QUALITY_URL, value: "https://PREFIX-quality.onrender.com" }
-      - { key: SCHEDULING_URL, value: "https://PREFIX-scheduling.onrender.com" }
+      - { key: PRODUCT_URL, value: "https://ff-k-product.onrender.com" }
+      - { key: INVENTORY_URL, value: "https://ff-k-inventory.onrender.com" }
+      - { key: MACHINE_URL, value: "https://ff-k-machine.onrender.com" }
+      - { key: QUALITY_URL, value: "https://ff-k-quality.onrender.com" }
+      - { key: SCHEDULING_URL, value: "https://ff-k-scheduling.onrender.com" }
   - type: web
-    name: PREFIX-frontend
+    name: ff-k-frontend
     runtime: image
-    image: { url: "ghcr.io/OWNER/factoryflow/frontend:latest" }
+    image: { url: "ghcr.io/KeerthuG-hub/factoryflow/frontend:latest" }
     plan: free
     region: singapore
     healthCheckPath: /version
     envVars:
       - fromGroup: factoryflow
       - { key: PORT, value: "10000" }
-      - { key: PRODUCT_URL, value: "https://PREFIX-product.onrender.com" }
-      - { key: INVENTORY_URL, value: "https://PREFIX-inventory.onrender.com" }
-      - { key: MACHINE_URL, value: "https://PREFIX-machine.onrender.com" }
-      - { key: QUALITY_URL, value: "https://PREFIX-quality.onrender.com" }
-      - { key: SCHEDULING_URL, value: "https://PREFIX-scheduling.onrender.com" }
-      - { key: PRODUCTION_URL, value: "https://PREFIX-production.onrender.com" }
+      - { key: PRODUCT_URL, value: "https://ff-k-product.onrender.com" }
+      - { key: INVENTORY_URL, value: "https://ff-k-inventory.onrender.com" }
+      - { key: MACHINE_URL, value: "https://ff-k-machine.onrender.com" }
+      - { key: QUALITY_URL, value: "https://ff-k-quality.onrender.com" }
+      - { key: SCHEDULING_URL, value: "https://ff-k-scheduling.onrender.com" }
+      - { key: PRODUCTION_URL, value: "https://ff-k-production.onrender.com" }
